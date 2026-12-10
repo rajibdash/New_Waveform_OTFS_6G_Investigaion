@@ -11,12 +11,6 @@ low-latency, high-mobility, and power-efficient communications.
 > Although “OTFS” appears in this repository’s name, this document describes OTFDM,
 > not the distinct Orthogonal Time Frequency Space (OTFS) waveform.
 
-## Paper
-
-- [Read the paper (PDF)](OTFDM%2C%20a%20new%20waveform%20for%206G.pdf)
-- arXiv: [2409.01114v2](https://arxiv.org/abs/2409.01114v2) (September 13, 2024)
-- Authors: Koteswara Rao Gudimitla, Sibgath Ali Khan M, and Kiran Kuchi
-
 ## What OTFDM proposes
 
 OTFDM time-multiplexes a reference signal (RS) and user data within **one transmission symbol**. It DFT-precodes the combined sequence, adds excess bandwidth, applies frequency-domain square-root-raised-cosine (SQRC) spectrum shaping, and uses an OFDM IFFT and cyclic prefix to generate the transmitted waveform. A cyclic prefix and cyclic suffix around the RS help isolate it for channel estimation. Optional additional reference signals (ARS) can be included to track residual phase changes at high mobility.
