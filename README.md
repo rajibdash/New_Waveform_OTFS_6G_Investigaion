@@ -1,10 +1,15 @@
-# New_Waveform_OTFDM_6G_Investigaion
+# A New Waveform OTFDM 6G Investigaion
 
 ## Orthogonal Time Frequency Multiplexing (OTFDM)
 
-This repository contains the paper **“Orthogonal Time Frequency Multiplexing (OTFDM): A Novel Waveform Targeted for IMT-2030”** by Koteswara Rao Gudimitla, Sibgath Ali Khan M, and Kiran Kuchi. The paper proposes OTFDM as a candidate 6G/IMT-2030 waveform for low-latency, high-mobility, and power-efficient communications.
+This repository contains the paper **“Orthogonal Time Frequency Multiplexing (OTFDM): A Novel Waveform Targeted for IMT-2030”** 
+by Koteswara Rao Gudimitla, Sibgath Ali Khan M, and Kiran Kuchi. The paper proposes OTFDM as a candidate 6G/IMT-2030 waveform for 
+low-latency, high-mobility, and power-efficient communications.
 
-> **Terminology:** The paper calls the proposed waveform **OTFDM** (Orthogonal Time Frequency Multiplexing). Although “OTFS” appears in this repository’s name, this document describes OTFDM, not the distinct Orthogonal Time Frequency Space (OTFS) waveform.
+> [!IMPORTANT]
+> **Terminology:** The paper calls the proposed waveform **OTFDM** (Orthogonal Time Frequency Multiplexing).
+> Although “OTFS” appears in this repository’s name, this document describes OTFDM,
+> not the distinct Orthogonal Time Frequency Space (OTFS) waveform.
 
 ## Paper
 
