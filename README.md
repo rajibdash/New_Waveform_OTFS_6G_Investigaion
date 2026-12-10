@@ -1,4 +1,4 @@
-# A New Waveform OTFDM 6G Investigaion
+<h1 align="center">A New Waveform OTFDM 6G Investigaion</h1>
 
 ## Orthogonal Time Frequency Multiplexing (OTFDM)
 
