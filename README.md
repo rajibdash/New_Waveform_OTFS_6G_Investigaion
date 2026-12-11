@@ -54,6 +54,14 @@ The receiver applies the matched shaping filter and folds the expanded spectrum 
 time-domain RS/data sequence, estimates and interpolates the channel, and MMSE-equalizes the folded signal. ARS can be 
 used to estimate and correct residual phase or frequency offset. The paper uses FFT/IFFT-based processing throughout.
 
+## Core Innovations of OTFDM
+
+OTFDM resolves these trade-offs through the following architectural design:
+* **Intra-Symbol Time-Frequency Multiplexing:** Time-multiplexes RS and data within a single symbol, followed by DFT precoding and OFDM subcarrier mapping.
+* **Guard Intervals around RS:** Appends a dedicated Cyclic Prefix (CP) and Cyclic Suffix (CS) directly to the RS block to absorb ISI and enable circular convolution for FFT-based channel estimation.
+* **Excess Bandwidth & Spectrum Shaping:** Expands the DFT-precoded spectrum and applies a Square-Root-Raised-Cosine (SQRC) Nyquist filter to localize the time-domain pulse $p(t)$, rapidly decaying channel tails and eliminating ISI error floors.
+* **Additional Reference Signals (ARS):** Optionally embeds ARS at the tail end of the symbol to estimate and compensate for residual phase growth caused by extreme Doppler or oscillator drift.
+
 ### Motivation and claimed benefits
 
 - **Low latency:** data and RS are sent in the same symbol, enabling a self-contained, single-symbol transmission rather than reserving a separate symbol for RS.
@@ -63,13 +71,19 @@ used to estimate and correct residual phase or frequency offset. The paper uses 
 
 These are results and design claims from the paper’s link-level simulations; they are not deployment guarantees or a claim that OTFDM has been standardized.
 
-## Simulation setup
+## Simulation setup parameters & Performance Results
 
-The paper evaluates a 7 GHz carrier, 100/200/400 MHz bandwidths, and 30/60/120 kHz subcarrier spacing (SCS). It considers one-symbol transmissions, one transmit and one receive antenna, and π/2-BPSK, QPSK, 16-QAM, 64-QAM, and 256-QAM. The channels include 3GPP TDL-C with 1 μs and 260 ns delay spreads and a high-speed-train (HST) model. Reported metrics include block error rate (BLER), channel-estimation mean squared error (MSE), RS overhead, and PAPR.
+The attached paper evaluates a link-level simulation conducted with 7 GHz carrier, 100/200/400 MHz bandwidths, and 30/60/120 kHz subcarrier spacing (SCS). 
+It considers one-symbol transmissions, one transmit and one receive antenna, and MCS of π/2-BPSK, QPSK, 16-QAM, 64-QAM, and 256-QAM. The channels include 
+3GPP TDL-C with 1 μs and 260 ns delay spreads and a high-speed-train (HST) channel model. The reported metrics include block error rate (BLER), 
+channel-estimation mean squared error (MSE), RS overhead, and PAPR.
 
 ### Test parameter matrix and reproducibility checklist
 
-Use the following as the test matrix when implementing or reproducing the link-level evaluation. Run the paper's stated combinations where practical, and record the exact value of every setting; the paper summary does not specify every implementation detail. Do not treat unspecified settings below as values reported by the paper.
+Use the following as the test matrix when implementing or reproducing the link-level evaluation. 
+Run the paper's stated combinations where practical, and record the exact value of every setting; 
+the paper summary does not specify every implementation detail. Do not treat unspecified settings 
+below as values reported by the paper.
 
 | Parameter | Paper-stated values or test coverage |
 |---|---|
@@ -94,7 +108,9 @@ For each run, also pin down and report these controls because they are required 
 - **Sweep and statistics:** SNR range and step, channel realizations, bits/blocks per point, random seeds, stopping rule, and confidence intervals. Use enough errors/trials to make BLER tails and channel-estimation MSE comparisons statistically meaningful.
 - **Metric definitions:** BLER denominator and error event, channel-estimation MSE normalization/reference points, RS/ARS overhead denominator, and PAPR measurement point, oversampling factor, and CCDF sample count. Report PAPR at the 1% CCDF point when comparing with the paper.
 
-Keep the paper's reproduced configuration distinct from any expanded stress tests (for example, multiple antennas, longer bursts, additional impairments, or alternate channels). This avoids presenting a new test assumption as a published OTFDM result.
+Keep the paper's reproduced configuration distinct from any expanded stress tests 
+(for example, multiple antennas, longer bursts, additional impairments, or alternate channels). 
+This avoids presenting a new test assumption as a published OTFDM result.
 
 ## Selected reported results
 
@@ -110,7 +126,10 @@ For the TDL-C 1 μs channel at 30 kHz SCS, the paper reports the following modul
 | 64-QAM | 12.7% | 5% |
 | 256-QAM | 13.5% | 5% |
 
-The paper reports BLER performance comparable to DFT-s-OFDM in its low-mobility comparison. It also compares the OTFDM RS overheads with a 28.6% DMRS allocation (4 of 14 symbols) for the DFT-s-OFDM configuration discussed in the paper; this is a comparison of those evaluated configurations, not a universal overhead for every DFT-s-OFDM system.
+The paper reports BLER performance comparable to DFT-s-OFDM in its low-mobility comparison. 
+It also compares the OTFDM RS overheads with a 28.6% DMRS allocation (4 of 14 symbols) for 
+the DFT-s-OFDM configuration discussed in the paper; this is a comparison of those evaluated 
+configurations, not a universal overhead for every DFT-s-OFDM system.
 
 ### High-mobility results
 
@@ -122,7 +141,9 @@ The following are the paper’s recommended speeds for the TDL-C channel with a 
 | 60 kHz | >500 km/h | >500 km/h | >500 km/h | 160 km/h | 70 km/h |
 | 120 kHz | >500 km/h | >500 km/h | >500 km/h | 300 km/h | 100 km/h |
 
-For the separate HST-model evaluation at 7 GHz and 30 kHz SCS, the paper reports that adding ARS equal to roughly 1–2% of allocated resources can support up to 500 km/h, including higher-order modulation, without the reported BLER degradation. These results depend on the modeled channel, SNR, and simulation assumptions.
+For the separate HST-model evaluation at 7 GHz and 30 kHz SCS, the paper reports that adding ARS equal to 
+roughly 1–2% of allocated resources can support up to 500 km/h, including higher-order modulation, without 
+the reported BLER degradation. These results depend on the modeled channel, SNR, and simulation assumptions.
 
 **Source discrepancy:** the paper’s prose states that 256-QAM at 120 kHz SCS supports 160 km/h, while its Table III reports 100 km/h. The table above reproduces Table III; the paper does not reconcile the difference.
 
