@@ -27,9 +27,15 @@ low-latency, high-mobility, and power-efficient communications.
 
 ## What OTFDM proposes
 
-OTFDM time-multiplexes a reference signal (RS) and user data within **one transmission symbol**. It DFT-precodes the combined sequence, adds excess bandwidth, applies frequency-domain square-root-raised-cosine (SQRC) spectrum shaping, and uses an OFDM IFFT and cyclic prefix to generate the transmitted waveform. A cyclic prefix and cyclic suffix around the RS help isolate it for channel estimation. Optional additional reference signals (ARS) can be included to track residual phase changes at high mobility.
+OTFDM time-multiplexes a reference signal (RS) and user data within **one transmission symbol**. 
+It DFT-precodes the combined sequence, adds excess bandwidth, applies frequency-domain square-root-raised-cosine (SQRC) 
+spectrum shaping, and uses an OFDM IFFT and cyclic prefix to generate the transmitted waveform. A cyclic prefix and 
+cyclic suffix around the RS help isolate it for channel estimation. Optional additional reference signals (ARS) can be 
+included to track residual phase changes at high mobility.
 
-The receiver applies the matched shaping filter and folds the expanded spectrum back to symbol rate, reconstructs the time-domain RS/data sequence, estimates and interpolates the channel, and MMSE-equalizes the folded signal. ARS can be used to estimate and correct residual phase or frequency offset. The paper uses FFT/IFFT-based processing throughout.
+The receiver applies the matched shaping filter and folds the expanded spectrum back to symbol rate, reconstructs the
+time-domain RS/data sequence, estimates and interpolates the channel, and MMSE-equalizes the folded signal. ARS can be 
+used to estimate and correct residual phase or frequency offset. The paper uses FFT/IFFT-based processing throughout.
 
 ### Motivation and claimed benefits
 
@@ -118,4 +124,5 @@ For π/2-BPSK, the paper describes operation near PA saturation without excess b
 
 ## Scope
 
-The repository currently provides the paper PDF; it does not include a reference implementation, simulation scripts, or reproducibility package. For the detailed signal model, receiver algorithms, figures, and full simulation assumptions, consult the [paper](OTFDM%2C%20a%20new%20waveform%20for%206G.pdf).
+The repository currently provides the paper PDF; it does not include a reference implementation, simulation scripts, or reproducibility package. 
+For the detailed signal model, receiver algorithms, figures, and full simulation assumptions.
