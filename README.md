@@ -25,6 +25,23 @@ low-latency, high-mobility, and power-efficient communications.
 > Although “OTFS” appears in this repository’s name, this document describes OTFDM,
 > not the distinct Orthogonal Time Frequency Space (OTFS) waveform.
 
+
+## Limitations of traditional waveforms
+
+These below are having limitations in current conventional waveforms as far as I know:
+
+* **2G (GSM):** Used Time/Frequency Division Multiple Access (TDMA/FDMA) with GMSK or Linearized GMSK (L-GMSK) pulse shaping. Within a 0.577 ms slot, 26 RS symbols were time-multiplexed between 114 data symbols (plus 3 tail and 2 guard symbols). It achieved very low PAPR but low spectral efficiency.
+* **4G/5G CP-OFDM:** Supports high data rates and short symbol durations (e.g., 8.9 µs at 120 kHz subcarrier spacing in FR2), but suffers from **high PAPR**, reducing PA efficiency.
+* **4G/5G DFT-s-OFDM:** Offers low PAPR for uplink coverage, but transmits Demodulation Reference Signals (DMRS) and data on **separate symbols** (up to 4 out of 14 symbols dedicated to DMRS). Under high Doppler, channel estimates from separate DMRS symbols become outdated across data symbols, degrading performance or requiring high DMRS overhead.
+* **Prior Single-Symbol Multiplexing:** Earlier attempts to time-multiplex RS and data inside a single DFT-s-OFDM symbol suffered from Inter-Symbol Interference (ISI) caused by inherent `sinc` pulse shaping. Because the RS duration is shorter than the effective ISI channel tail, full ISI estimation fails, creating an irreducible error floor above 20–30 dB SNR (blocking 64-QAM and 256-QAM).
+
+## What is need to introduce a new novel waveform "OTFDM" ?
+
+As we know IMT-2030 introduces three core physical-layer challenges:
+1. **Hyper-Low Latency (e.g., 100 µs):** Requires extremely short Transmission Time Intervals (TTIs) where data and control/reference signals are sent in a single symbol ("single-shot" transmission).
+2. **High Energy Efficiency at Upper Mid-Band (> 6 GHz):** Higher carrier frequencies suffer greater propagation losses. Waveforms must feature _a low PAPR_ so Power Amplifiers (PAs) can operate near saturation, maximizing output power and coverage without costly Digital Pre-Distortion (DPD). 
+3. **High Mobility (up to 500 km/h):** High speeds combined with high carrier frequencies induce severe Doppler frequency shifts, degrading symbol decoding for higher-order constellations.
+
 ## What OTFDM proposes
 
 OTFDM time-multiplexes a reference signal (RS) and user data within **one transmission symbol**. 
