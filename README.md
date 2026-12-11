@@ -1,5 +1,20 @@
 <h1 align="center">A New Waveform OTFDM 6G Investigaion</h1>
 
+<p align="center">
+  <b>Build verifiable New Waveform OTFDM 6G environments.</b>
+</p>
+
+[![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-blue)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+<p align="center">
+  <a href="https://github.com/rajibdash/New_Waveform_OTFS_6G_Investigation/">Documentation</a> ·
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#what-you-can-build">Pipelines</a> ·
+  <a href="#datasets">Datasets</a> ·
+  <a href="https://github.com/rajibdash/New_Waveform_OTFS_6G_Investigation/release_notes/HISTORY/">Changelog</a>
+</p>
+
 ## Orthogonal Time Frequency Multiplexing (OTFDM)
 
 This repository contains the paper **“Orthogonal Time Frequency Multiplexing (OTFDM): A Novel Waveform Targeted for IMT-2030”** 
